@@ -9,7 +9,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      {/* Browser extensions (e.g. one adding data-atm-ext-installed) inject attributes
+          on <body> before React hydrates; ignore those attribute-only mismatches here. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   )
 }
